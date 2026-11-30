@@ -31,8 +31,10 @@ window.KB_CONFIG = {
     { city: "Mumbai",      prefixes: ["4000", "4001"],         day: "" }
   ],
 
-  // Farm videos: YouTube video IDs, e.g. [{ id: "dQw4w9WgXcQ", title: "Collecting eggs in the village" }]
-  videos: [],
+  // Farm videos: YouTube IDs ({ id: "dQw4w9WgXcQ", title: "..." }) or video files in the site ({ src: "Farm videos/clip.mp4", title: "..." })
+  videos: [
+    { src: "Farm videos/Kisanbox.mp4", title: "KisanBox — from the village to your door" }
+  ],
 
   // Social links — leave "" to hide.
   social: { instagram: "", facebook: "", youtube: "" }

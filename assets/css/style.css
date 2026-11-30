@@ -326,7 +326,8 @@ body.lock{overflow:hidden}
   .reveal{opacity:1;transform:none}
 }
 .video-grid .vid{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
-.video-grid iframe{width:100%;height:100%;border:0}
+.video-grid iframe,.video-grid video{width:100%;height:100%;border:0;display:block}
+.video-grid figure:only-child{grid-column:1/-1;width:100%;max-width:960px;margin-inline:auto!important}
 .split .art img,.gallery img,.article-img img{width:100%}
 .split .cities{grid-template-columns:repeat(2,1fr)}
 .dropdown a{white-space:normal}

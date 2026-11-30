@@ -280,7 +280,7 @@
   var vg = $("#video-grid");
   if (vg) {
     var vids = CFG.videos || [];
-    if (vids.length) { vg.innerHTML = vids.map(function (v) { return '<figure style="margin:0"><div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || "KisanBox farm video") + '" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption style="margin-top:10px;font-weight:600">' + esc(v.title || "") + "</figcaption></figure>"; }).join(""); $("#video-empty").hidden = true; }
+    if (vids.length) { vg.innerHTML = vids.map(function (v) { var player = v.src ? '<video controls playsinline preload="metadata" src="' + esc(BASE + v.src) + '" title="' + esc(v.title || "KisanBox farm video") + '"></video>' : '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || "KisanBox farm video") + '" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return '<figure style="margin:0"><div class="vid">' + player + '</div><figcaption style="margin-top:10px;font-weight:600">' + esc(v.title || "") + "</figcaption></figure>"; }).join(""); $("#video-empty").hidden = true; }
   }
 
   /* ---------- delivery days + social ---------- */
