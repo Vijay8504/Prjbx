@@ -1,0 +1,13 @@
+# Old kisanbox.com URLs -> new pages (301)
+/pages/about.html               /about.html                 301
+/pages/services.html            /how-subscription-works.html 301
+/pages/products.html            /shop.html                  301
+/pages/farmer-marketplace.html  /our-farmers.html           301
+/pages/knowledge-hub.html       /blog.html                  301
+/pages/blog.html                /blog.html                  301
+/pages/testimonials.html        /about.html                 301
+/pages/contact.html             /contact.html               301
+/pages/product-view.html        id=rice  /products/rice.html 301
+/pages/product-view.html        /shop.html                  301
+/pages/dashboard/*              /                           301
+/index.html                     /                           301

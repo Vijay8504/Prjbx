@@ -1,0 +1,39 @@
+/* ============================================================
+   KisanBox site settings — EDIT THIS FILE, no rebuild needed.
+   ============================================================ */
+window.KB_CONFIG = {
+  // WhatsApp ordering number: country code + number, digits only.
+  // Example: "919876543210". Leave "" until you add your real number.
+  whatsapp: "",
+
+  email: "info@kisanbox.com",
+
+  // Prices in ₹ per option. Leave null to show "Price on WhatsApp".
+  // Example: "desi-eggs": { "6 eggs": 90, "12 eggs": 170, "30 eggs (tray)": 400 }
+  prices: {
+    "desi-eggs":            { "6 eggs": null, "12 eggs": null, "30 eggs (tray)": null },
+    "farm-milk":            { "1 litre": null, "2 litres": null },
+    "milk-products":        { "Curd": null, "Paneer": null, "Ghee": null },
+    "seasonal-vegetables":  { "Small box": null, "Family box": null },
+    "jowar":                { "1 kg": null, "5 kg": null },
+    "wheat":                { "1 kg": null, "5 kg": null },
+    "bajra":                { "1 kg": null, "5 kg": null },
+    "rice":                 { "1 kg": null, "5 kg": null },
+    "rajma":                { "1 kg": null, "5 kg": null }
+  },
+
+  // Delivery areas. Pincode prefixes decide the pincode checker result.
+  // "day" is shown on the Delivery Areas page — set it to e.g. "Every Saturday".
+  areas: [
+    { city: "Satara",      prefixes: ["415"],                  day: "" },
+    { city: "Pune",        prefixes: ["411", "412"],           day: "" },
+    { city: "Navi Mumbai", prefixes: ["4006", "4007", "4102"], day: "" },
+    { city: "Mumbai",      prefixes: ["4000", "4001"],         day: "" }
+  ],
+
+  // Farm videos: YouTube video IDs, e.g. [{ id: "dQw4w9WgXcQ", title: "Collecting eggs in the village" }]
+  videos: [],
+
+  // Social links — leave "" to hide.
+  social: { instagram: "", facebook: "", youtube: "" }
+};
