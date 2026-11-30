@@ -55,9 +55,11 @@ p{margin:0 0 1em}
 .announce strong{color:#fff}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
 .site-header.scrolled{box-shadow:0 6px 20px rgba(31,74,46,.08)}
-.nav{display:flex;align-items:center;gap:24px;min-height:76px}
+.nav{display:flex;align-items:center;gap:24px;min-height:84px}
 .logo{display:flex;align-items:center;flex:none}
-.logo img{height:42px;width:auto}
+.logo img{height:64px;width:auto;filter:drop-shadow(0 2px 3px rgba(31,74,46,.18));transition:transform .2s}
+.logo:hover img{transform:scale(1.04)}
+@media (max-width:560px){.logo img{height:50px}}
 .menu{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;align-items:center}
 .menu>li{position:relative}
 .menu a,.menu button.dd-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 .98rem var(--body);background:none;border:0;cursor:pointer}
@@ -266,7 +268,8 @@ th{background:var(--green-100);color:var(--green-900)}
 .fgrid h3{color:#fff;font-size:1.05rem;font-family:var(--body);font-weight:800;letter-spacing:.04em}
 .fgrid ul{list-style:none;padding:0;margin:0}
 .fgrid li{margin:8px 0}
-.flogo img{height:46px;width:auto;margin-bottom:16px}
+.flogo{display:inline-block;background:#FBF6EA;border-radius:14px;padding:8px 14px;margin-bottom:16px}
+.flogo img{height:72px;width:auto;display:block}
 .news{display:flex;gap:8px;margin-top:10px}
 .news input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .news input::placeholder{color:#9FB497}
