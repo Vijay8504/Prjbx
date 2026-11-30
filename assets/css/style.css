@@ -55,21 +55,22 @@ p{margin:0 0 1em}
 .announce strong{color:#fff}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(251,246,234,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
 .site-header.scrolled{box-shadow:0 6px 20px rgba(31,74,46,.08)}
-.nav{display:flex;align-items:center;gap:24px;min-height:84px}
+.nav{display:flex;align-items:center;gap:24px;min-height:92px}
 .logo{display:flex;align-items:center;flex:none}
-.logo img{height:64px;width:auto;filter:drop-shadow(0 2px 3px rgba(31,74,46,.18));transition:transform .2s}
+.logo img{height:72px;width:auto;filter:drop-shadow(0 2px 3px rgba(31,74,46,.18));transition:transform .2s}
 .logo:hover img{transform:scale(1.04)}
-@media (max-width:560px){.logo img{height:50px}}
+@media (max-width:560px){.logo img{height:54px}}
 .menu{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;align-items:center}
 .menu>li{position:relative}
 .menu a,.menu button.dd-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 .98rem var(--body);background:none;border:0;cursor:pointer}
 .menu a:hover,.menu button.dd-toggle:hover,.menu a[aria-current="page"]{background:var(--green-100);color:var(--green-900)}
-.dd-toggle svg{width:14px;transition:transform .2s}
+.dd-toggle svg{width:14px;height:14px;flex:none;transition:transform .2s}
 .dropdown{position:absolute;top:calc(100% + 8px);left:0;min-width:260px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:8px;list-style:none;margin:0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .18s ease}
 .has-dd:hover .dropdown,.has-dd.open .dropdown{opacity:1;visibility:visible;transform:none}
 .has-dd:hover .dd-toggle svg,.has-dd.open .dd-toggle svg{transform:rotate(180deg)}
 .dropdown a{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .dropdown small{color:var(--muted);font-weight:400;font-size:.82rem}
+@media (min-width:1181px) and (max-width:1340px){.nav{gap:14px}.menu a,.menu button.dd-toggle{padding:10px 8px;font-size:.93rem}.logo img{height:66px}}
 .nav-actions{display:flex;align-items:center;gap:6px}
 .icon-btn{position:relative;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--green-900);cursor:pointer;text-decoration:none}
 .icon-btn:hover{background:var(--green-100)}
