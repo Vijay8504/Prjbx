@@ -4,7 +4,7 @@
 window.KB_CONFIG = {
   // WhatsApp ordering number: country code + number, digits only.
   // Example: "919876543210". Leave "" until you add your real number.
-  whatsapp: "",
+  whatsapp: "918928183769",
 
   email: "info@kisanbox.com",
 
