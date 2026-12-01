@@ -276,16 +276,27 @@
     inp2.addEventListener("input", function () { out2.innerHTML = resultsHTML(inp2.value); });
   }
 
+  /* ---------- content protection (deterrent only: stops casual saving, not determined copying) ---------- */
+  var editable = function (el) { return el && el.closest && el.closest("input,textarea,select,[contenteditable]"); };
+  document.addEventListener("contextmenu", function (e) { if (!editable(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (e.target.closest && e.target.closest("img,video,svg,picture")) e.preventDefault(); });
+  document.addEventListener("keydown", function (e) { var k = (e.key || "").toLowerCase(); if ((e.ctrlKey || e.metaKey) && (k === "s" || k === "u")) e.preventDefault(); });
+
   /* ---------- videos ---------- */
   var vg = $("#video-grid");
   if (vg) {
     var vids = CFG.videos || [];
-    if (vids.length) { vg.innerHTML = vids.map(function (v) { var player = v.src ? '<video controls playsinline preload="metadata" src="' + esc(BASE + v.src) + '" title="' + esc(v.title || "KisanBox farm video") + '"></video>' : '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || "KisanBox farm video") + '" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return '<figure style="margin:0"><div class="vid">' + player + '</div><figcaption style="margin-top:10px;font-weight:600">' + esc(v.title || "") + "</figcaption></figure>"; }).join(""); $("#video-empty").hidden = true; }
+    if (vids.length) { vg.innerHTML = vids.map(function (v) { var player = v.src ? '<video controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false" playsinline preload="metadata" src="' + esc(BASE + v.src) + '" title="' + esc(v.title || "KisanBox farm video") + '"></video>' : '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '" title="' + esc(v.title || "KisanBox farm video") + '" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; return '<figure style="margin:0"><div class="vid">' + player + '</div><figcaption style="margin-top:10px;font-weight:600">' + esc(v.title || "") + "</figcaption></figure>"; }).join(""); $("#video-empty").hidden = true; }
   }
 
   /* ---------- delivery days + social ---------- */
   $$("[data-city-day]").forEach(function (el) { var a = (CFG.areas || []).filter(function (x) { return x.city === el.getAttribute("data-city-day"); })[0]; el.textContent = a && a.day ? a.day : "Weekly — day confirmed on WhatsApp"; });
-  var soc = $("#social"); if (soc) { var s = CFG.social || {}, out = Object.keys(s).filter(function (k) { return s[k]; }).map(function (k) { return '<li><a href="' + esc(s[k]) + '" rel="noopener" target="_blank">' + k.charAt(0).toUpperCase() + k.slice(1) + "</a></li>"; }).join(""); if (out) { soc.innerHTML = out; soc.parentElement.hidden = false; } }
+  var SOC_ICONS = {
+    youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 00-2.2-.1c-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg>'
+  };
+  var soc = $("#social"); if (soc) { var s = CFG.social || {}, out = Object.keys(s).filter(function (k) { return s[k]; }).map(function (k) { var label = { youtube: "YouTube", instagram: "Instagram", facebook: "Facebook" }[k] || k; return '<li><a class="soc soc-' + k + '" href="' + esc(s[k]) + '" rel="noopener" target="_blank" aria-label="KisanBox on ' + label + '" title="' + label + '">' + (SOC_ICONS[k] || label) + "</a></li>"; }).join(""); if (out) { soc.innerHTML = out; soc.parentElement.hidden = false; } }
 
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   paintPrices(); renderCart();

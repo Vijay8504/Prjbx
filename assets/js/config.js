@@ -19,7 +19,10 @@ window.KB_CONFIG = {
     "wheat":                { "1 kg": null, "5 kg": null },
     "bajra":                { "1 kg": null, "5 kg": null },
     "rice":                 { "1 kg": null, "5 kg": null },
-    "rajma":                { "1 kg": null, "5 kg": null }
+    "rajma":                { "1 kg": null, "5 kg": null },
+    "mango":                { "1 dozen": null, "2 dozen": null },
+    "guava":                { "1 kg": null, "2 kg": null },
+    "dragon-fruit":         { "2 pieces": null, "4 pieces": null }
   },
 
   // Delivery areas. Pincode prefixes decide the pincode checker result.
@@ -33,9 +36,11 @@ window.KB_CONFIG = {
 
   // Farm videos: YouTube IDs ({ id: "dQw4w9WgXcQ", title: "..." }) or video files in the site ({ src: "Farm videos/clip.mp4", title: "..." })
   videos: [
-    { src: "Farm videos/Kisanbox.mp4", title: "KisanBox — from the village to your door" }
+    { src: "Farm videos/Kisanbox.mp4", title: "KisanBox — from the village to your door" },
+    { src: "Farm videos/Real Eggs.mp4", title: "Real desi eggs, collected from village households" },
+    { src: "Farm videos/Real Milk.mp4", title: "Fresh milk from our village farms" }
   ],
 
   // Social links — leave "" to hide.
-  social: { instagram: "", facebook: "", youtube: "" }
+  social: { youtube: "https://www.youtube.com/@kisanboxx", instagram: "https://www.instagram.com/kisan_box", facebook: "" }
 };
