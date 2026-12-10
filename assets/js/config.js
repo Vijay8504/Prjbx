@@ -42,5 +42,28 @@ window.KB_CONFIG = {
   ],
 
   // Social links — leave "" to hide.
-  social: { youtube: "https://www.youtube.com/@kisanboxx", instagram: "https://www.instagram.com/kisan_box", facebook: "" }
+  social: { youtube: "https://www.youtube.com/@kisanboxx", instagram: "https://www.instagram.com/kisan_box", facebook: "" },
+
+  // Visitor analytics. Paste your Google Analytics 4 Measurement ID (looks like "G-ABC123XYZ").
+  // Leave "" to turn tracking off. After changing it, bump the ?v= number on the script tags.
+  analytics: { ga4: "G-9KZYX06SMC" }
 };
+
+/* ---------- Google Analytics loader (uses analytics.ga4 above) ---------- */
+(function () {
+  var id = ((window.KB_CONFIG || {}).analytics || {}).ga4;
+  if (!id || !/^G-[A-Z0-9]+$/.test(id) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:") return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", id);
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(s);
+  // Count WhatsApp order/contact clicks as an event, so you can see how many visitors try to order.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"]');
+    if (a) window.gtag("event", "whatsapp_click", { link_url: a.href, page_path: location.pathname });
+  }, true);
+})();
