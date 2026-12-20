@@ -113,14 +113,18 @@
   }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) closeAll(); });
 
+  /* product name with Marathi name in brackets */
+  function fullName(p) { return p.name + (p.mr ? " (" + p.mr + ")" : ""); }
+  function nameHTML(p) { return esc(p.name) + (p.mr ? ' <span class="mr-name" lang="mr">(' + esc(p.mr) + ")</span>" : ""); }
+
   /* ---------- basket ---------- */
   var KEY = "kb_basket_v1";
-  function getCart() { return load(KEY, []); }
+  function getCart() { return load(KEY, []).filter(function (x) { return P[x.id]; }); }
   function setCart(c) { save(KEY, c); renderCart(); }
   function add(id, opt, freq, qty) {
     var c = getCart(), hit = c.filter(function (x) { return x.id === id && x.opt === opt && x.freq === freq; })[0];
     if (hit) hit.qty = Math.min(99, hit.qty + qty); else c.push({ id: id, opt: opt, freq: freq, qty: qty });
-    setCart(c); toast("Added to basket: " + (P[id] ? P[id].name : id) + " (" + opt + ")");
+    setCart(c); toast("Added to basket: " + (P[id] ? fullName(P[id]) : id) + " (" + opt + ")");
   }
   function lineTotal(x) { var p = priceOf(x.id, x.opt); return p === null ? null : p * x.qty; }
   function totals(c) {
@@ -132,12 +136,19 @@
     if (!c.length) return '<div class="empty"><p>Your basket is empty.</p><a class="btn btn-primary" href="' + BASE + 'shop.html">Shop KisanBox</a></div>';
     return c.map(function (x, i) {
       var p = P[x.id] || { name: x.id, img: "" }, t = lineTotal(x);
-      return '<div class="line-item"><img src="' + BASE + p.img + '" alt="" width="72" height="72" loading="lazy"><div><h3>' + esc(p.name) + '</h3><div class="sub">' + esc(x.opt) + " · " + freqLabel(x.freq) + '</div><div class="qty" style="margin-top:8px"><button type="button" aria-label="Decrease quantity" data-q="' + i + '" data-d="-1">−</button><input aria-label="Quantity" value="' + x.qty + '" inputmode="numeric" data-qi="' + i + '"><button type="button" aria-label="Increase quantity" data-q="' + i + '" data-d="1">+</button></div></div><div style="text-align:right"><div style="font-weight:800">' + (t === null ? "—" : rupee(t)) + '</div><button type="button" class="rm" data-rm="' + i + '">Remove</button></div></div>';
+      return '<div class="line-item"><img src="' + BASE + p.img + '" alt="" width="72" height="72" loading="lazy"><div><h3>' + dietMark(x.id) + " " + nameHTML(p) + '</h3><div class="sub">' + esc(x.opt) + " · " + freqLabel(x.freq) + '</div><div class="qty" style="margin-top:8px"><button type="button" aria-label="Decrease quantity" data-q="' + i + '" data-d="-1">−</button><input aria-label="Quantity" value="' + x.qty + '" inputmode="numeric" data-qi="' + i + '"><button type="button" aria-label="Increase quantity" data-q="' + i + '" data-d="1">+</button></div></div><div style="text-align:right"><div style="font-weight:800">' + (t === null ? "—" : rupee(t)) + '</div><button type="button" class="rm" data-rm="' + i + '">Remove</button></div></div>';
     }).join("");
+  }
+  function hasEggs(c) { return c.some(function (x) { return P[x.id] && !P[x.id].veg; }); }
+  function cartNotes(c) {
+    if (!c.length) return "";
+    if (vegOnly() && hasEggs(c)) return '<p class="pack-note warn">You have Veg-only on, but your basket has eggs. Remove them, or turn Veg-only off.</p>';
+    if (hasEggs(c) && c.some(function (x) { return P[x.id] && P[x.id].veg; })) return '<p class="pack-note"><span class="diet diet-egg" aria-hidden="true"></span> Eggs are packed and delivered separately and never touch your vegetables.</p>';
+    return "";
   }
   function totalHTML(c) {
     var t = totals(c);
-    return '<div class="total-row"><span>Estimated total</span><span>' + (t.unknown ? (t.sum ? rupee(t.sum) + " + items priced on WhatsApp" : "Confirmed on WhatsApp") : rupee(t.sum)) + "</span></div>";
+    return cartNotes(c) + '<div class="total-row"><span>Estimated total</span><span>' + (t.unknown ? (t.sum ? rupee(t.sum) + " + items priced on WhatsApp" : "Confirmed on WhatsApp") : rupee(t.sum)) + "</span></div>";
   }
   var drawer = document.createElement("aside"); drawer.className = "drawer"; drawer.setAttribute("aria-label", "Basket"); drawer.setAttribute("role", "dialog");
   drawer.innerHTML = '<header><h2>Your basket</h2><button class="icon-btn" type="button" aria-label="Close basket" data-close>' + ICON.x + '</button></header><div class="items"></div><footer></footer>';
@@ -161,8 +172,10 @@
 
   function orderText(items, extra) {
     var lines = ["Hi KisanBox! I'd like to order:", ""];
-    items.forEach(function (x, i) { var p = P[x.id] || { name: x.id }, t = lineTotal(x); lines.push((i + 1) + ". " + p.name + " — " + x.opt + " × " + x.qty + " (" + freqLabel(x.freq) + ")" + (t !== null ? " = " + rupee(t) : "")); });
+    items.forEach(function (x, i) { var p = P[x.id] || { name: x.id }, t = lineTotal(x); lines.push((i + 1) + ". " + fullName(p) + " — " + x.opt + " × " + x.qty + " (" + freqLabel(x.freq) + ")" + (t !== null ? " = " + rupee(t) : "")); });
     var tt = totals(items); if (!tt.unknown && tt.sum) lines.push("", "Estimated total: " + rupee(tt.sum));
+    if (vegOnly()) lines.push("", "Veg-only customer: please don't add eggs, and send me the veg-only catalogue.");
+    else if (hasEggs(items) && items.length > 1) lines.push("", "Please pack the eggs separately from the vegetables.");
     if (extra) lines.push("", extra);
     return lines.join("\n");
   }
@@ -189,7 +202,7 @@
   document.addEventListener("click", function (e) {
     var qv = e.target.closest("[data-quickview]"); if (!qv) return; e.preventDefault();
     var id = qv.getAttribute("data-quickview"), p = P[id]; if (!p) return;
-    openModal('<div class="qv"><div class="qv-img"><img src="' + BASE + p.img + '" alt="' + esc(p.name) + '"></div><div class="qv-body"><span class="tag">' + esc(p.catName) + '</span><h2 style="margin-top:10px">' + esc(p.name) + '</h2><p class="lead" style="font-size:1rem">' + esc(p.short) + "</p>" + productFormHTML(id) + '<p style="margin:16px 0 0"><a href="' + BASE + p.url + '">Full details →</a></p></div></div>');
+    openModal('<div class="qv"><div class="qv-img"><img src="' + BASE + p.img + '" alt="' + esc(p.name) + '"></div><div class="qv-body">' + dietMark(id) + '<span class="tag">' + esc(p.catName) + '</span><h2 style="margin-top:10px">' + nameHTML(p) + '</h2><p class="lead" style="font-size:1rem">' + esc(p.short) + "</p>" + productFormHTML(id) + '<p style="margin:16px 0 0"><a href="' + BASE + p.url + '">Full details →</a></p></div></div>');
     bindForm(modal.querySelector("form"));
   });
 
@@ -238,16 +251,41 @@
     f.addEventListener("submit", function (e) { e.preventDefault(); var n = (f.querySelector("input").value || "").trim(); openWA("Hi KisanBox! Please add me to your weekly WhatsApp updates." + (n ? " My name is " + n + "." : "")); });
   });
 
-  /* ---------- shop filters ---------- */
-  var fl = $(".filters");
-  if (fl) {
-    var apply = function (cat) {
-      $$("button", fl).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === cat)); });
-      $$("[data-cat]").forEach(function (c) { c.hidden = !(cat === "all" || c.getAttribute("data-cat") === cat); });
-    };
-    fl.addEventListener("click", function (e) { var b = e.target.closest("[data-filter]"); if (b) { apply(b.getAttribute("data-filter")); history.replaceState(null, "", "?cat=" + b.getAttribute("data-filter")); } });
-    var m = /[?&]cat=([a-z]+)/.exec(location.search); apply(m ? m[1] : "all");
+  /* ---------- shop filters + veg-only ---------- */
+  var fl = $(".filters"), curCat = "all";
+  function applyView() {
+    if (fl) $$("button", fl).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === curCat)); var eggBtn = b.getAttribute("data-filter") === "eggs"; if (eggBtn) b.hidden = vegOnly(); });
+    $$("[data-cat]").forEach(function (c) { var cat = c.getAttribute("data-cat"); c.hidden = (vegOnly() && cat === "eggs") || !(curCat === "all" || cat === curCat); });
+    // hide a section ("You may also like", shop groups) when every card in it is hidden
+    $$(".pcard[data-cat]").forEach(function (c) { var g = c.closest("[data-group]") || c.closest("section"); if (g) g.hidden =!$$(".pcard[data-cat]", g).some(function (x) { return !x.hidden; }); });
   }
+  if (fl) {
+    fl.addEventListener("click", function (e) { var b = e.target.closest("[data-filter]"); if (b) { curCat = b.getAttribute("data-filter"); applyView(); history.replaceState(null, "", "?cat=" + curCat); } });
+    var m = /[?&]cat=([a-z]+)/.exec(location.search); curCat = m ? m[1] : "all";
+  }
+  // Veg-only: hides eggs everywhere and tells us on WhatsApp. Link a veg society to shop.html?veg=1 to turn it on.
+  function vegOnly() { return load("kb_veg_only", false) === true; }
+  if (/[?&]veg=1\b/.test(location.search)) save("kb_veg_only", true);
+  if (/[?&]veg=0\b/.test(location.search)) save("kb_veg_only", false);
+  $$("[data-veg-only]").forEach(function (cb) { cb.checked = vegOnly(); });
+  document.addEventListener("change", function (e) {
+    var cb = e.target.closest("[data-veg-only]"); if (!cb) return;
+    save("kb_veg_only", cb.checked); $$("[data-veg-only]").forEach(function (x) { x.checked = cb.checked; });
+    if (cb.checked && curCat === "eggs") curCat = "all";
+    applyView(); renderCart(); toast(cb.checked ? "Veg-only on: eggs are hidden" : "Veg-only off: eggs are shown");
+  });
+  applyView();
+
+  /* ---------- veg / egg marks ---------- */
+  function dietMark(id) { var p = P[id]; if (!p) return ""; return p.veg ? '<span class="diet diet-veg" role="img" aria-label="Vegetarian" title="Vegetarian"></span>' : '<span class="diet diet-egg" role="img" aria-label="Contains egg" title="Contains egg"></span>'; }
+  function markCards(root) {
+    $$(".pcard [data-quickview], [data-product-form]", root).forEach(function (el) {
+      var id = el.getAttribute("data-quickview") || el.getAttribute("data-product-form");
+      var box = el.closest(".pcard") || el.parentElement, tag = box && $(".tag", box), prev = tag && tag.previousElementSibling;
+      if (tag && !(prev && prev.classList.contains("diet"))) tag.insertAdjacentHTML("beforebegin", dietMark(id));
+    });
+  }
+  markCards(document);
 
   /* ---------- search ---------- */
   var IDX = window.KB_SEARCH || [];
@@ -261,10 +299,10 @@
     var r = find(q); if (!q.trim()) return "";
     return r.length ? r.map(function (it) { return '<li><a href="' + BASE + it.u + '"><strong>' + esc(it.t) + "</strong><small>" + esc(it.d) + "</small></a></li>"; }).join("") : '<li class="empty" style="padding:16px 0">No results for “' + esc(q) + '”. Try “eggs”, “jowar” or “delivery”.</li>';
   }
-  var POPULAR = ["Desi eggs", "Milk", "Jowar", "Weekly subscription", "Delivery areas"];
+  var POPULAR = ["Desi eggs", "Fruits", "Jowar", "Weekly subscription", "Delivery areas"];
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-open-search]"); if (!b) return; e.preventDefault();
-    openModal('<form role="search" action="' + BASE + 'search.html" style="padding-right:48px"><label for="sq" class="sr-only">Search KisanBox</label><input id="sq" name="q" type="search" placeholder="Search eggs, milk, grains, recipes…" autocomplete="off"></form><div class="popular">' + POPULAR.map(function (p) { return '<button type="button" data-pop>' + p + "</button>"; }).join("") + '</div><ul class="search-results" aria-live="polite"></ul>', "search-modal");
+    openModal('<form role="search" action="' + BASE + 'search.html" style="padding-right:48px"><label for="sq" class="sr-only">Search KisanBox</label><input id="sq" name="q" type="search" placeholder="Search eggs, fruits, grains, recipes…" autocomplete="off"></form><div class="popular">' + POPULAR.map(function (p) { return '<button type="button" data-pop>' + p + "</button>"; }).join("") + '</div><ul class="search-results" aria-live="polite"></ul>', "search-modal");
     var inp = $("#sq"), ul = $(".search-results", modal);
     inp.addEventListener("input", function () { ul.innerHTML = resultsHTML(inp.value); });
     modal.addEventListener("click", function (ev) { var p = ev.target.closest("[data-pop]"); if (p) { inp.value = p.textContent; ul.innerHTML = resultsHTML(inp.value); inp.focus(); } });
