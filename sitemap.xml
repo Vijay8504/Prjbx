@@ -3,13 +3,10 @@
   <url><loc>https://kisanbox.com/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
   <url><loc>https://kisanbox.com/shop.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://kisanbox.com/eggs.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://kisanbox.com/dairy.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/vegetables.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/grains.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/fruits.html</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/products/desi-eggs.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kisanbox.com/products/farm-milk.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://kisanbox.com/products/milk-products.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://kisanbox.com/products/seasonal-vegetables.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://kisanbox.com/products/jowar.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://kisanbox.com/products/wheat.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -38,4 +35,6 @@
   <url><loc>https://kisanbox.com/return-policy.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/terms.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://kisanbox.com/privacy.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://kisanbox.com/cut-vegetables.html</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kisanbox.com/our-kitchen.html</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
 </urlset>

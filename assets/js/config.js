@@ -11,6 +11,17 @@ window.KB_CONFIG = {
   // Prices in ₹ per option. Leave null to show "Price on WhatsApp".
   // Example: "desi-eggs": { "6 eggs": 90, "12 eggs": 170, "30 eggs (tray)": 400 }
   prices: {
+    "bhindi":             { "Regular pack": null, "Family pack": null },
+    "tondli":             { "Regular pack": null, "Family pack": null },
+    "french-beans":       { "Regular pack": null, "Family pack": null },
+    "gavar":              { "Regular pack": null, "Family pack": null },
+    "cauliflower":        { "Regular pack": null, "Family pack": null },
+    "pav-bhaji-mix":      { "Regular pack": null, "Family pack": null },
+    "sambar-mix":         { "Regular pack": null, "Family pack": null },
+    "onion-tomato":       { "Regular pack": null, "Family pack": null },
+    "palak-methi":        { "Palak": null, "Methi": null },
+    "sabzi-mix":          { "Regular pack": null, "Family pack": null },
+    "stir-fry-mix":       { "Regular pack": null, "Family pack": null },
     "desi-eggs":            { "6 eggs": null, "12 eggs": null, "30 eggs (tray)": null },
     "farm-milk":            { "1 litre": null, "2 litres": null },
     "milk-products":        { "Curd": null, "Paneer": null, "Ghee": null },

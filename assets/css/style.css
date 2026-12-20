@@ -352,3 +352,97 @@ body.lock{overflow:hidden}
 .video-cap{margin-top:10px;font-weight:600;font-size:.95rem;color:var(--muted)}
 @media (min-width:641px){.video-grid figure:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}}
 img,video,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+
+/* veg / egg marks (Indian food-label style: square with a dot) */
+.diet{display:inline-block;flex:none;width:16px;height:16px;border:2px solid currentColor;border-radius:3px;position:relative;vertical-align:-2px}
+.diet::after{content:"";position:absolute;inset:3px;border-radius:50%;background:currentColor}
+.diet-veg{color:#1E8E3E}
+.diet-egg{color:#8B4A1C}
+.pcard .pbody .diet,.qv-body>.diet,.product .diet+.tag{margin-right:6px}
+.pcard .pbody>.diet{position:absolute;top:14px;right:14px;width:22px;height:22px;z-index:2;background:#fff;box-shadow:0 0 0 3px #fff}
+.qv-body>.diet,.product div>.diet{vertical-align:middle}
+.line-item h3 .diet{width:13px;height:13px;vertical-align:-1px}
+.line-item h3 .diet::after{inset:2px}
+/* shop groups + veg-only switch */
+.shop-group+.shop-group{margin-top:48px}
+.group-head{margin-bottom:18px}
+.group-head h2{display:flex;align-items:center;gap:10px;font-size:1.6rem;margin:0 0 4px}
+.group-head .diet{width:20px;height:20px}
+.group-head .diet::after{inset:4px}
+.group-head .hint{margin:0}
+.veg-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #1E8E3E;background:#EEF7EF;font:600 .95rem var(--body);color:var(--green-900);cursor:pointer;margin-left:auto}
+.veg-switch input{width:18px;height:18px;accent-color:#1E8E3E;margin:0}
+.veg-switch-block{display:flex;margin:4px 0 14px;border-radius:12px}
+.pack-note{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--green-900);background:var(--green-100);border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.page-hero .pack-note{display:inline-flex}
+.pack-note.warn{background:#FDF0E6;color:#8B4A1C}
+.pcard .pbody>.diet::after{inset:4px}
+/* ready-to-cook */
+.steps.steps-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:960px){.steps.steps-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.steps.steps-4{grid-template-columns:1fr}}
+.rtc-band{background:linear-gradient(135deg,#EAF3E1,#FFF6E4);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,36px);margin-bottom:48px}
+.rtc-band .group-head .eyebrow{margin-bottom:6px}
+.rtc-band .group-head h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.rtc-band .hint a{font-weight:700}
+.chips li .diet{width:14px;height:14px}
+.chips li .diet::after{inset:2px}
+.rtc-grid .pcard{scroll-margin-top:110px}
+/* why-choose strip (from flyer) */
+.why-strip{margin-top:36px;border:2px solid #F0B76A;border-radius:var(--r-lg);background:#FFF8EC;padding:clamp(20px,3vw,32px);position:relative}
+.why-title{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;background:#E9892A;color:#fff;font-size:clamp(.95rem,2vw,1.15rem);padding:8px 22px;border-radius:999px;white-space:nowrap}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:10px}
+.why-item{display:flex;gap:12px;align-items:flex-start}
+.why-item strong{display:block;color:var(--green-900);font-size:1rem;margin-bottom:2px}
+.why-item p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.why-ico{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #F0B76A;color:#C46A12}
+.why-ico svg{width:22px;height:22px}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why-grid{grid-template-columns:1fr}.why-title{white-space:normal;width:86%;text-align:center}}
+/* sound familiar? */
+.pain{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.pain h3{font-size:1.1rem;margin:0 0 4px}
+.pain p{margin:0;color:var(--muted);font-size:.95rem}
+.pain-emo{flex:none;font-size:1.9rem;line-height:1;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#FFF3E0}
+.pains-fix{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center;margin:32px auto 0;font-size:1.08rem;color:var(--green-900)}
+/* tri-lingual tagline strip */
+.tri-strip{background:#E9892A;color:#fff;font-weight:700}
+.tri-strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding-block:14px;text-align:center}
+.tri-strip span+span::before{content:"|";margin-right:28px;opacity:.6}
+@media (max-width:700px){.tri-strip span+span::before{display:none}.tri-strip .wrap{flex-direction:column}}
+/* recipes: ready-to-cook */
+.recipe-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.recipe .uses{margin:16px 0 12px;padding:10px 14px;border-radius:12px;background:var(--green-100);color:var(--green-900);font-size:.92rem}
+.recipe .uses a{font-weight:700}
+.acc summary .diet{margin-right:8px;vertical-align:-2px}
+#egg-grain-recipes{padding-top:24px}
+/* Marathi product names */
+.mr-name{font-family:var(--body),"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;font-weight:600;font-size:.82em;color:var(--soil-700);white-space:nowrap}
+h1 .mr-name{display:block;font-size:.5em;margin-top:6px;white-space:normal}
+/* our veg kitchen story */
+.story-quote{background:var(--green-900) radial-gradient(circle at 85% 15%,rgba(227,167,47,.35),transparent 50%);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,4vw,48px);box-shadow:var(--shadow-lg)}
+.story-quote .q{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;margin:0 0 18px;color:#fff}
+.story-quote .mr{color:var(--gold-200);margin:6px 0 0;font-size:1.05rem}
+.journey{list-style:none;counter-reset:j;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.journey li{counter-increment:j;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 22px 24px;box-shadow:var(--shadow)}
+.journey li::before{content:counter(j);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green-100);color:var(--green-900);font:800 1.1rem var(--body);margin-bottom:12px}
+.journey h3{font-size:1.15rem;margin:0 0 6px}
+.journey p{margin:0;color:var(--muted)}
+@media (max-width:900px){.journey{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.journey{grid-template-columns:1fr}}
+.bg-green .promises .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+.bg-green .promises .card h3{color:#fff}
+.bg-green .promises .card p{color:#CFE0C2}
+.bg-green .promises .ico{background:rgba(255,255,255,.12);color:var(--gold-200)}
+.compare-wrap{overflow-x:auto;border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper)}
+.compare{width:100%;border-collapse:collapse;min-width:560px}
+.compare th,.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare thead th{font-family:var(--display);font-size:1.05rem;color:var(--green-900);background:var(--gold-50)}
+.compare thead th:last-child{background:var(--green-100)}
+.compare tbody th{font-weight:700;color:var(--green-900);width:24%}
+.compare td{color:var(--muted)}
+.compare td:last-child{color:var(--green-900);font-weight:600;background:#F3F8EC}
+.compare tr:last-child>*{border-bottom:0}
+.big-ticks li{font-size:1.05rem;margin:10px 0}
+.chips li.chip-hot{background:#FFF1DC;border-color:#F0B76A;color:#8A4B0E}
+.pack-note.order-ahead{display:flex;align-items:flex-start;max-width:760px;background:#FFF6E6;color:#6B3E0C;font-weight:500;margin-top:16px}
