@@ -6,7 +6,7 @@
    (e.g. https://kisanbox.com/?preview=on). That browser then sees
    the full site until you visit ?preview=off.
    ============================================================ */
-var KB_COMING_SOON = true;
+var KB_COMING_SOON = false;
 
 (function () {
   try {
